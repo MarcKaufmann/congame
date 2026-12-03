@@ -22,6 +22,7 @@
                ("libargon2-x86_64-linux" #:platform #rx"x86_64-linux")
                ("libargon2-x86_64-macosx" #:platform #rx"x86_64-macosx")
                "monocle-lib"
+               "reprovide-lib"
                "sentry-lib"
                "threading-lib"
                "web-push-lib"

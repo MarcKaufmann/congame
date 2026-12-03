@@ -1,7 +1,6 @@
 #lang racket/base
 
-(require data/monocle
-         json
+(require json
          racket/contract/base
          struct-define)
 

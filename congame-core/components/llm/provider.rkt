@@ -6,6 +6,7 @@
          "output.rkt")
 
 (provide
+ llm-provider/c
  llm-provider<%>)
 
 (define llm-provider<%>
@@ -16,3 +17,6 @@
            [#:system string?
             #:max-output-tokens exact-nonnegative-integer?]
            output?)]))
+
+(define llm-provider/c
+  (is-a?/c llm-provider<%>))

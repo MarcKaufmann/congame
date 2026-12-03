@@ -12,6 +12,7 @@
          congame-web/components/user
          (prefix-in config: congame-web/config)
          congame-web/pages/all
+         congame/components/llm
          congame/components/resource
          congame/components/study
          koyo
@@ -80,8 +81,8 @@
                            (- (current-inexact-monotonic-milliseconds) start-ms)))))])
     (disp conn req)))
 
-(define/contract (make-app auth bot-manager broker broker-admin db flashes mailer _migrator _params reps sentry sessions uploads users)
-  (-> auth-manager? bot-manager? broker? broker-admin? database? flash-manager? mailer? migrator? void?
+(define/contract (make-app auth bot-manager broker broker-admin db flashes _llm mailer _migrator _params reps sentry sessions uploads users)
+  (-> auth-manager? bot-manager? broker? broker-admin? database? flash-manager? (or/c #f llm-provider/c) mailer? migrator? void?
       replication-manager? (or/c #f sentry?) session-manager? uploader? user-manager? app?)
   (define-values (dispatch reverse-uri req-roles)
     (dispatch-rules+roles

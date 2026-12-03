@@ -8,7 +8,7 @@
  status/c
  (contract-out
   [struct output
-    ([data jsexpr?]
+    ([data (listof message?)]
      [usage usage?]
      [status status/c])]
   [struct usage
@@ -31,7 +31,9 @@
 
 (define (jsexpr->output data)
   (output
-   #;data (map jsexpr->message (hash-ref data 'output null))
+   #;data (for/list ([message-data (in-list (hash-ref data 'output null))]
+                     #:when (equal? (hash-ref message-data 'type) "message"))
+            (jsexpr->message message-data))
    #;usage (jsexpr->usage (hash-ref data 'usage))
    #;status (jsexpr->status (hash-ref data 'status))))
 

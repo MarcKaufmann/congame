@@ -167,9 +167,10 @@
  %whitelist
  except-in only-in prefix-in rename-in submod
 
- (all-from-out "html.rkt")
- (all-from-out "markdown.rkt")
- (all-from-out "resource.rkt")
+ (all-from-out
+  "html.rkt"
+  "markdown.rkt"
+  "resource.rkt")
  defstep
  defstep/study
  defview
@@ -192,6 +193,7 @@
       conscript/game-theory-sig
       conscript/game-theory-unit
       conscript/game-theory-vars-sig
+      conscript/llm
       conscript/matchmaking
       conscript/survey-tools
       data/monocle

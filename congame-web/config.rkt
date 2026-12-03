@@ -111,3 +111,5 @@
 
 (define-option vapid-public-key)
 (define-option vapid-private-key)
+
+(define-option openrouter-api-key)

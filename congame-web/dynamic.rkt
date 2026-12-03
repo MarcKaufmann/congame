@@ -10,6 +10,7 @@
          congame-web/components/upload
          congame-web/components/user
          (prefix-in config: congame-web/config)
+         congame/components/llm
          congame/components/registry
          congame/components/study
          db
@@ -28,6 +29,7 @@
          koyo/server
          koyo/session
          koyo/session/postgres
+         racket/class
          racket/contract/base
          racket/contract/region
          racket/file
@@ -50,7 +52,9 @@
       (make-stub-mail-adapter)))
 
 (define-system prod
-  [app (auth bot-manager broker broker-admin db flashes mailer migrator params replications sentry sessions uploader users) make-app]
+  [app (auth bot-manager broker broker-admin db flashes llm mailer migrator params
+             replications sentry sessions uploader users)
+       make-app]
   [auth (sessions users) make-auth-manager]
   [bot-manager (db users) make-bot-manager]
   ;; TODO: Check this still holds.
@@ -73,6 +77,10 @@
            #:port     config:db-port))))]
   [flashes (sessions) make-flash-manager]
   [hasher (make-argon2id-hasher-factory)]
+  [llm (lambda ()
+         (and config:openrouter-api-key
+             (new openrouter-provider%
+                  [api-key config:openrouter-api-key])))]
   [mailer (make-mailer-factory #:adapter mail-adapter
                                #:sender config:support-email
                                #:common-variables config:common-mail-variables)]
