@@ -10,7 +10,7 @@
                "gregor-lib"
                "koyo-lib"
                ["marionette-lib" #:version "1.7"]
-               "reprovide-lib"
+               "reprovide-lang-lib"
                "threading-lib"
                "web-server-lib"))
 (define build-deps '("rackunit-lib"))
