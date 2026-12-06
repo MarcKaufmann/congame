@@ -2,6 +2,7 @@
 
 (define collection ;; review: ignore
   "llm-benchmarks")
+(define compile-omit-paths '("harnesses" "results" "tasks"))
 (define deps ;; review: ignore
   '("base"
     "db-lib"
