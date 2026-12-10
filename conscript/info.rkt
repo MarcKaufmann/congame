@@ -12,7 +12,7 @@
     ["deta-lib" #:version "0.21"]
     ["forms-lib" #:version "0.10"]
     "hash-view-lib"
-    "koyo-lib"
+    ["koyo-lib" #:version "0.55"]
     "marionette-lib"
     "math-lib"
     "monocle-lib"
