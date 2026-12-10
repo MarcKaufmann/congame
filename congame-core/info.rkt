@@ -12,6 +12,7 @@
                "koyo-lib"
                ["marionette-lib" #:version "1.7"]
                "reprovide-lang-lib"
+               "struct-define"
                "threading-lib"
                "web-server-lib"))
 (define build-deps '("rackunit-lib"))

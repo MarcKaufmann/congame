@@ -2,7 +2,10 @@
 
 (require json
          racket/contract/base
-         struct-define)
+         racket/generic
+         racket/serialize
+         struct-define
+         "../export.rkt")
 
 (provide
  role/c
@@ -18,9 +21,18 @@
 (define role/c
   (or/c 'user 'assistant))
 
-(struct message
+(serializable-struct message
   (role message)
-  #:transparent)
+  #:transparent
+  #:methods gen:jsexprable
+  [(define/generic ->jsexpr/super ->jsexpr)
+   (define (->jsexpr m)
+     (struct-define message m)
+     (->jsexpr/super
+      (hasheq
+       'type "message"
+       'role role
+       'message message)))])
 
 (define (message->jsexpr m)
   (struct-define message m)

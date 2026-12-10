@@ -44,10 +44,11 @@
                         #:system [system-prompt #f]
                         #:max-output-tokens [max-output-tokens 128000]
                         message-or-messages)
+  #:store-result? #t
   (chat #:model model
         #:system system-prompt
         #:max-output-tokens max-output-tokens
         message-or-messages))
 
 (define (poll-chat job-id)
-  (error 'poll-chat "not implemented"))
+  (get-job-result job-id (λ () #f)))
