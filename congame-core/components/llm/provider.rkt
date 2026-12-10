@@ -14,7 +14,7 @@
     [chat (->*m
            [#:model string?
             (or/c message? (listof message?))]
-           [#:system string?
+           [#:system (or/c #f string?)
             #:max-output-tokens exact-nonnegative-integer?]
            output?)]))
 
